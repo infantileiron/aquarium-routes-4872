@@ -1,0 +1,8 @@
+{
+  "command": "set_stop",
+  "payload": {
+    "stop": "水母幕",
+    "closed": true
+  },
+  "expected_generation": 1
+}
