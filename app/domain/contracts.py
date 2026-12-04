@@ -32,7 +32,13 @@ COMMANDS = {
     "issue_route": "登记访客本次实际领用的语音游线",
     "complete_stop": "登记已发放游线上的真实到访点",
     "set_stop": "开闭一个真实展缸讲解点",
+    "reroute_route": "原导览单中途闭馆时，从最后听完的展缸接续推荐并发放余程",
+    "reroute": "reroute_route 的兼容别名",
+    "continue_route": "reroute_route 的兼容别名",
 }
+# 访客侧自助工作流命令：viewer 角色即可调用；set_stop 等馆员开闭点操作仍需编辑/发布权限。
+VIEWER_COMMANDS = ("issue_route", "complete_stop", "reroute_route", "reroute", "continue_route")
+REROUTE_COMMANDS = ("reroute_route", "reroute", "continue_route")
 DEMOS = [
     ({"visitor": "CARD-257", "language": "en", "minutes": 20, "step_free": True, "themes": ["jelly"]}, "SH-jelly"),
     ({"visitor": "CARD-258", "language": "zh", "minutes": 15, "step_free": True, "themes": ["reef"]}, "SH-quiet"),

@@ -16,7 +16,7 @@
 | POST | /v1/stage | policy 对象 |
 | POST | /v1/publish | revision、expected_generation、可选校验字段 |
 | POST | /v1/rollback | expected_generation、target_generation |
-| POST | /v1/operate | command、payload、expected_generation |
+| POST | /v1/operate | command、payload、expected_generation；支持 issue_route、complete_stop、set_stop 与中途改线 reroute_route（别名 reroute/continue_route），改线 payload 需 visitor、issue_ref、reroute_ref，可选 remaining_minutes |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
 

@@ -103,7 +103,9 @@
         "app/search.py",
         "app/domain/contracts.py",
         "app/domain/engine.py",
-        "app/domain/workflow.py"
+        "app/domain/workflow.py",
+        "app/domain/reroute.py",
+        "scripts/run_reroute_scenario.py"
       ],
       "tests": [
         "tests/test_domain.py::AudioRoutes.test_fixture_expectations",
@@ -112,7 +114,19 @@
         "tests/test_domain.py::AudioRoutes.test_exclusivity_uses_stored_assignment",
         "tests/test_domain.py::AudioRoutes.test_bucketing_stable_and_populated",
         "tests/test_domain.py::AudioRoutes.test_one_issue_and_actual_visit",
-        "tests/test_domain.py::AudioRoutes.test_closure_checks_route_inventory"
+        "tests/test_domain.py::AudioRoutes.test_closure_checks_route_inventory",
+        "tests/test_reroute.py::RerouteDomainTests.test_canonical_story_continues_from_round_window_to_reef_tail",
+        "tests/test_reroute.py::RerouteDomainTests.test_prefers_original_remaining_tank_when_still_open",
+        "tests/test_reroute.py::RerouteDomainTests.test_same_anchor_continuation_beats_shorter_detour_alternative",
+        "tests/test_reroute.py::RerouteDomainTests.test_reroute_retry_same_ref_does_not_duplicate",
+        "tests/test_reroute.py::RerouteDomainTests.test_concurrent_closure_policy_blocks_new_continuation",
+        "tests/test_reroute.py::RerouteDomainTests.test_tight_remaining_time_keeps_progress",
+        "tests/test_reroute.py::RerouteDomainTests.test_closure_invalidates_issued_continuation_and_it_is_not_returned",
+        "tests/test_reroute.py::RerouteDomainTests.test_late_arrival_stays_on_original_issue_and_group",
+        "tests/test_reroute.py::RerouteServiceTests.test_viewer_can_reroute_but_cannot_close_stops_and_retry_is_deduped",
+        "tests/test_reroute.py::RerouteServiceTests.test_concurrent_closure_and_reroute_keep_new_plan_clean",
+        "tests/test_reroute.py::RerouteCliTests.test_cli_canonical_reroute_sequence",
+        "tests/test_reroute.py::RerouteHttpTests.test_http_reroute_sequence_authz_and_key_replay"
       ]
     }
   ],
@@ -152,6 +166,10 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "闭馆与改线并发时新发余程经过关闭点、改线重试重复发放，或因闭馆失效的余程被再次返回",
+      "test": "tests/test_reroute.py::RerouteDomainTests.test_closure_invalidates_issued_continuation_and_it_is_not_returned"
     }
   ]
 }
